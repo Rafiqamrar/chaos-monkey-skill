@@ -1,0 +1,5 @@
+{
+  "family": "race-condition",
+  "difficulty": "hard",
+  "summary": "Booking checks the stock and then writes it in two steps, so concurrent requests sell the same ticket."
+}

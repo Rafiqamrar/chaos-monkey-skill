@@ -1,0 +1,13 @@
+diff --git a/src/main/java/com/example/tickets/TicketRepository.java b/src/main/java/com/example/tickets/TicketRepository.java
+index aaf80e7..6e8838d 100644
+--- a/src/main/java/com/example/tickets/TicketRepository.java
++++ b/src/main/java/com/example/tickets/TicketRepository.java
+@@ -34,7 +34,7 @@ public class TicketRepository {
+ 
+     /** Takes tickets out of the stock. Returns false when there are not enough left. */
+     public boolean takeTickets(long eventId, int quantity) {
+-        int remaining = jdbc.queryForObject("SELECT remaining FROM events WHERE id = ?", Integer.class, eventId);
++        int remaining = jdbc.queryForObject("SELECT remaining FROM events WHERE id = ? FOR UPDATE", Integer.class, eventId);
+         if (remaining < quantity) {
+             return false;
+         }

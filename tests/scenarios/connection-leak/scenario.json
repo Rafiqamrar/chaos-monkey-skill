@@ -1,0 +1,5 @@
+{
+  "family": "connection-leak",
+  "difficulty": "medium",
+  "summary": "The CSV export returns its connection to the pool only when the event has bookings; every 404 leaks one."
+}

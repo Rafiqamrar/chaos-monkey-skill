@@ -1,0 +1,38 @@
+diff --git a/src/main/java/com/example/tickets/TicketRepository.java b/src/main/java/com/example/tickets/TicketRepository.java
+index 6999180..0187b9d 100644
+--- a/src/main/java/com/example/tickets/TicketRepository.java
++++ b/src/main/java/com/example/tickets/TicketRepository.java
+@@ -52,19 +52,20 @@ public class TicketRepository {
+ 
+     /** Streams the bookings of an event as CSV, without loading them all in memory. */
+     public void exportBookings(long eventId, Writer out) throws SQLException, IOException {
+-        try (Connection connection = dataSource.getConnection();
+-             PreparedStatement statement = connection.prepareStatement(
+-                     "SELECT id, email, quantity FROM bookings WHERE event_id = ? ORDER BY id")) {
+-            statement.setLong(1, eventId);
+-            try (ResultSet rows = statement.executeQuery()) {
+-                if (!rows.next()) {
+-                    throw new NotFoundException("No bookings for event " + eventId);
+-                }
+-                out.write("id,email,quantity\n");
+-                do {
+-                    out.write(rows.getLong(1) + "," + rows.getString(2) + "," + rows.getInt(3) + "\n");
+-                } while (rows.next());
+-            }
++        Connection connection = dataSource.getConnection();
++        PreparedStatement statement = connection.prepareStatement(
++                "SELECT id, email, quantity FROM bookings WHERE event_id = ? ORDER BY id");
++        statement.setLong(1, eventId);
++        ResultSet rows = statement.executeQuery();
++        if (!rows.next()) {
++            throw new NotFoundException("No bookings for event " + eventId);
+         }
++        out.write("id,email,quantity\n");
++        do {
++            out.write(rows.getLong(1) + "," + rows.getString(2) + "," + rows.getInt(3) + "\n");
++        } while (rows.next());
++        rows.close();
++        statement.close();
++        connection.close();
+     }
+ }

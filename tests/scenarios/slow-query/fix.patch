@@ -1,0 +1,10 @@
+diff --git a/src/main/resources/schema.sql b/src/main/resources/schema.sql
+index 0192bd5..c02f6d4 100644
+--- a/src/main/resources/schema.sql
++++ b/src/main/resources/schema.sql
+@@ -12,4 +12,5 @@ CREATE TABLE IF NOT EXISTS bookings (
+ );
+ 
+ CREATE INDEX IF NOT EXISTS bookings_email_idx ON bookings (email);
++CREATE INDEX IF NOT EXISTS bookings_lower_email_idx ON bookings (lower(email));
+ CREATE INDEX IF NOT EXISTS bookings_event_idx ON bookings (event_id);

@@ -1,0 +1,13 @@
+diff --git a/src/main/java/com/example/tickets/TicketRepository.java b/src/main/java/com/example/tickets/TicketRepository.java
+index 6999180..34deb13 100644
+--- a/src/main/java/com/example/tickets/TicketRepository.java
++++ b/src/main/java/com/example/tickets/TicketRepository.java
+@@ -46,7 +46,7 @@ public class TicketRepository {
+     }
+ 
+     public List<Booking> findBookingsByEmail(String email) {
+-        return jdbc.query("SELECT id, event_id, email, quantity FROM bookings WHERE email = ? ORDER BY id",
++        return jdbc.query("SELECT id, event_id, email, quantity FROM bookings WHERE lower(email) = lower(?) ORDER BY id",
+                 BOOKING, email);
+     }
+ 

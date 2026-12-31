@@ -1,0 +1,5 @@
+{
+  "family": "slow-query",
+  "difficulty": "easy",
+  "summary": "The booking search compares lower(email), which the index on email cannot serve, so every search scans the table."
+}
